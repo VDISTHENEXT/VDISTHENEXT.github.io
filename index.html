@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<!--
+  ========================================================================
+  PROJECT: VD Portfolio — Two Worlds, One Identity
+  OWNER:   Vidyanshi Rajwadha
+  PHASE:   1 — Folder Structure & Semantic HTML Skeleton
+  ========================================================================
+
+  Welcome! This is the main HTML file of your portfolio.
+  Think of HTML as the skeleton (structure) of a house:
+  - HTML builds the rooms, walls, and doors (sections, headings, links).
+  - CSS (style.css) paints the walls and arranges the furniture (Phase 2+).
+  - JavaScript (script.js) adds electricity and switches (Phase 5+).
+
+  Every section below uses SEMANTIC HTML tags (like <header>, <nav>,
+  <main>, <section>, <article>, <figure>, <footer>) instead of generic
+  <div> boxes. This helps browsers, search engines, and screen readers
+  understand what each part of your page means.
+-->
+<html lang="en">
+
+<head>
+  <!-- Character encoding: UTF-8 lets us display special symbols like é in Résumé -->
+  <meta charset="UTF-8">
+
+  <!-- Viewport tag: Tells phones and tablets to match the page width to their screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Page description used by search engines when sharing your link -->
+  <meta name="description" content="Personal portfolio of Vidyanshi Rajwadha — Computer Science (AI & ML) student, musician, performer, and aspiring filmmaker. A mind for machines. A soul for the stage.">
+
+  <!-- Title shown in the browser tab -->
+  <title>VD | Vidyanshi Rajwadha — Two Worlds, One Identity</title>
+
+  <!--
+    Google Fonts: Editorial Typography
+    - Cormorant Garamond: Elegant high-contrast serif for cinematic headings
+    - DM Sans: Clean, modern sans-serif for crisp body copy and navigation
+    If the visitor is offline, style.css falls back cleanly to Georgia / system-ui.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Connects our CSS stylesheet (Phase 2 adds the full colour system & hero design!) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Connects our JavaScript file. 'defer' waits until HTML finishes loading first. -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!--
+    ACCESSIBILITY HELPER: Skip link
+    Lets keyboard users jump straight past the navigation bar to the main content.
+    We will visually hide it until focused in Phase 2.
+  -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ====================================================================
+       NAVIGATION BAR
+       Contains the VD monogram logo (top-left) and links to each section.
+       ==================================================================== -->
+  <header class="site-header" id="top">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <!-- Personal Brand Monogram Logo: Clicking returns to the hero (#home) -->
+      <a href="#home" class="brand-logo" aria-label="VD — Return to top">
+        VD
+      </a>
+
+      <!--
+        Mobile Menu Toggle Button
+        This button will open/close the menu on small screens in Phase 2/5.
+        aria-expanded tells screen readers whether the menu is currently open.
+      -->
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav-links"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+
+      <!-- Unordered list of navigation links -->
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#engineer">The Engineer</a></li>
+        <li><a href="#artist">The Artist</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-resume-item" hidden>
+          <!--
+            TEMPORARILY HIDDEN FOR INITIAL DEPLOYMENT (functionality preserved).
+            To enable later:
+            1. Place your real PDF at: assets/resume.pdf
+            2. Remove `hidden` from this <li> element.
+            3. Swap the <button> below for:
+               <a href="assets/resume.pdf" download class="nav-resume-btn">Download Résumé</a>
+          -->
+          <button
+            type="button"
+            class="nav-resume-btn"
+            disabled
+            title="Résumé PDF will be enabled once assets/resume.pdf is added"
+          >
+            Download Résumé
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====================================================================
+       MAIN CONTENT
+       Everything unique to this page lives inside <main>.
+       ==================================================================== -->
+  <main id="main-content">
+
+    <!-- ------------------------------------------------------------------
+         SECTION 1: HERO — SYMMETRICAL DUAL-IDENTITY EXPERIENCE
+         Updated design plan:
+         - Vertical split screen:
+             Left half  = The Artist (deep burgundy & champagne gold)
+             Right half = The Engineer (midnight navy & muted blue)
+         - Full name "Vidyanshi Rajwadha" centered ABOVE the portrait
+         - Central portrait overlapping both halves
+         - Large "The Artist" label to the left of the portrait
+         - Large "The Engineer" label to the right of the portrait
+         - Subtle theatrical lighting (left) & circuitry patterns (right)
+         - Both halves are clickable and smoothly scroll to their sections
+         - Signature tagline displayed prominently BENEATH the portrait
+         - Secondary tagline & typing animation slot for your identities
+         ------------------------------------------------------------------ -->
+    <section id="home" class="hero" aria-label="Introduction — Two Worlds, One Identity">
+
+      <!-- Smooth burgundy-to-midnight-navy backdrop with converging Artist & Engineer visuals -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-backdrop-half hero-backdrop-artist">
+          <!-- Subtle theatrical spotlight beam -->
+          <div class="artist-spotlight"></div>
+
+          <!-- Flowing musical staff / soundwave curves converging toward the central VD monogram -->
+          <svg class="artist-waves" viewBox="0 0 720 900" fill="none" preserveAspectRatio="xMinYMid slice">
+            <path class="wave-line wave-1" d="M-40 255 C 140 165, 320 265, 495 365 C 580 412, 650 432, 725 446" stroke="#D4AC78" stroke-opacity="0.22" stroke-width="1"/>
+            <path class="wave-line wave-2" d="M-40 300 C 150 205, 330 300, 505 395 C 585 438, 655 450, 725 456" stroke="#D4AC78" stroke-opacity="0.18" stroke-width="1"/>
+            <path class="wave-line wave-3" d="M-40 345 C 160 245, 340 335, 515 422 C 590 458, 660 462, 725 466" stroke="#D4AC78" stroke-opacity="0.14" stroke-width="1"/>
+            <path class="wave-line wave-4" d="M-40 390 C 170 288, 350 370, 525 448 C 598 476, 665 474, 725 476" stroke="#D4AC78" stroke-opacity="0.11" stroke-width="0.9"/>
+            <path class="wave-line wave-5" d="M-40 605 C 150 690, 350 600, 525 510 C 600 472, 660 462, 725 454" stroke="#D4AC78" stroke-opacity="0.11" stroke-width="0.85"/>
+          </svg>
+
+          <!-- Delicate floating cinematic dust particles on the Artist side -->
+          <div class="artist-particles">
+            <span class="particle p1"></span>
+            <span class="particle p2"></span>
+            <span class="particle p3"></span>
+            <span class="particle p4"></span>
+            <span class="particle p5"></span>
+            <span class="particle p6"></span>
+          </div>
+        </div>
+
+        <div class="hero-backdrop-half hero-backdrop-engineer">
+          <!-- Subtle engineering-blue ambient glow -->
+          <div class="engineer-glow"></div>
+
+          <!-- Circuit patterns & neural connections converging toward the central VD monogram -->
+          <svg class="engineer-neural" viewBox="0 0 720 900" fill="none" preserveAspectRatio="xMaxYMid slice">
+            <!-- Converging technical circuit bus lines -->
+            <path class="circuit-line c1" d="M760 215 H530 L425 320 H210 L110 400 H0" stroke="#7AA2D6" stroke-opacity="0.24" stroke-width="1"/>
+            <path class="circuit-line c2" d="M760 315 H490 L395 405 H165 L95 442 H0" stroke="#7AA2D6" stroke-opacity="0.18" stroke-width="0.9"/>
+            <path class="circuit-line c3" d="M760 595 H525 L430 515 H190 L105 476 H0" stroke="#7AA2D6" stroke-opacity="0.2" stroke-width="1"/>
+            <path class="circuit-line c4" d="M760 695 H560 L465 605 H285 L160 520 H0" stroke="#D4AC78" stroke-opacity="0.14" stroke-width="0.85"/>
+
+            <!-- Delicate neural network cross-connections -->
+            <line x1="210" y1="320" x2="165" y2="405" stroke="#7AA2D6" stroke-opacity="0.14" stroke-width="0.75"/>
+            <line x1="425" y1="320" x2="395" y2="405" stroke="#7AA2D6" stroke-opacity="0.12" stroke-width="0.75"/>
+            <line x1="395" y1="405" x2="430" y2="515" stroke="#7AA2D6" stroke-opacity="0.11" stroke-width="0.75"/>
+            <line x1="165" y1="405" x2="190" y2="515" stroke="#7AA2D6" stroke-opacity="0.13" stroke-width="0.75"/>
+            <line x1="285" y1="605" x2="190" y2="515" stroke="#7AA2D6" stroke-opacity="0.12" stroke-width="0.75"/>
+
+            <!-- Neural / solder node points with gentle staggered pulse -->
+            <circle class="neural-node n1" cx="210" cy="320" r="3" fill="#D4AC78" fill-opacity="0.55"/>
+            <circle class="neural-node n2" cx="425" cy="320" r="2.8" fill="#7AA2D6" fill-opacity="0.55"/>
+            <circle class="neural-node n3" cx="165" cy="405" r="2.8" fill="#7AA2D6" fill-opacity="0.52"/>
+            <circle class="neural-node n4" cx="395" cy="405" r="2.6" fill="#D4AC78" fill-opacity="0.48"/>
+            <circle class="neural-node n5" cx="190" cy="515" r="3" fill="#7AA2D6" fill-opacity="0.54"/>
+            <circle class="neural-node n6" cx="430" cy="515" r="2.8" fill="#D4AC78" fill-opacity="0.48"/>
+            <circle class="neural-node n7" cx="285" cy="605" r="2.5" fill="#7AA2D6" fill-opacity="0.46"/>
+            <circle class="neural-node n8" cx="110" cy="400" r="2.2" fill="#D4AC78" fill-opacity="0.42"/>
+            <circle class="neural-node n9" cx="105" cy="476" r="2.2" fill="#7AA2D6" fill-opacity="0.44"/>
+          </svg>
+        </div>
+
+        <!-- Smooth burgundy-to-midnight-blue transition, cursor spotlight, vignette & film grain -->
+        <div class="hero-center-blend"></div>
+        <div class="hero-cursor-light"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <!-- Full name placed prominently above the central monogram -->
+      <div class="hero-header">
+        <p class="hero-eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span>Two Worlds, One Identity</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+        </p>
+        <h1 class="hero-name">Vidyanshi Rajwadha</h1>
+      </div>
+
+      <!--
+        Symmetrical 3-column typographic centerpiece:
+        [ The Artist ]   [ ( VD ) Monogram & Rings ]   [ The Engineer ]
+      -->
+      <div class="hero-stage">
+
+        <!-- LEFT CLICKABLE SIDE: THE ARTIST -->
+        <a href="#artist" class="hero-side hero-side-artist" aria-label="Explore The Artist section">
+          <span class="hero-side-label">The Artist</span>
+          <span class="hero-side-rule" aria-hidden="true"></span>
+          <span class="hero-side-hint">Music · Theatre · Filmmaking</span>
+          <span class="hero-side-cta">Enter World &larr;</span>
+        </a>
+
+        <!-- CENTRAL LUXURY VD MONOGRAM WITH SUBTLE GOLDEN RINGS -->
+        <div class="hero-monogram-center" aria-hidden="true">
+          <div class="monogram-halo"></div>
+          <div class="monogram-ring monogram-ring-outer"></div>
+          <div class="monogram-ring monogram-ring-inner"></div>
+          <span class="hero-monogram-mark">VD</span>
+        </div>
+
+        <!-- RIGHT CLICKABLE SIDE: THE ENGINEER -->
+        <a href="#engineer" class="hero-side hero-side-engineer" aria-label="Explore The Engineer section">
+          <span class="hero-side-label">The Engineer</span>
+          <span class="hero-side-rule" aria-hidden="true"></span>
+          <span class="hero-side-hint">AI &amp; ML · Robotics · Code</span>
+          <span class="hero-side-cta">Enter World &rarr;</span>
+        </a>
+
+      </div>
+
+      <!-- Taglines & typing animation container placed beneath the central portrait -->
+      <div class="hero-footer">
+        <p class="hero-tagline">
+          A mind for machines.<br>
+          A soul for the stage.
+        </p>
+
+        <p class="hero-secondary-tagline">
+          Engineer in the making. Artist at heart.
+        </p>
+
+        <!--
+          Typing Animation Slot (activated with vanilla JavaScript in Phase 5).
+          aria-live="polite" helps assistive tools announce updates calmly.
+          The default text ensures the page still makes sense if JavaScript is off.
+        -->
+        <p class="hero-typing-wrapper">
+          <span class="hero-typing-prefix">I am a </span>
+          <span id="typing-role" class="hero-typing-text" aria-live="polite">
+            Computer Science Student
+          </span>
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         SECTION 2: ABOUT ME & EDUCATION
+         Two-column editorial layout: large photograph left, story right.
+         ------------------------------------------------------------------ -->
+    <section id="about" class="section section-about">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">About Me</p>
+          <h2 class="section-title">Where Logic Meets Imagination</h2>
+        </header>
+
+        <div class="about-editorial">
+          <!-- LEFT COLUMN: Personal photograph (1:1 natural proportion preserved) -->
+          <figure class="about-photo-frame reveal-on-scroll">
+            <img
+              src="images/portraits/about-portrait.jpg"
+              alt="Vidyanshi Rajwadha smiling in a black outfit surrounded by lush greenery"
+              width="1024"
+              height="1024"
+              class="about-portrait-img"
+              loading="lazy"
+            >
+            <figcaption class="editorial-caption">Vidyanshi Rajwadha · Newton School of Technology</figcaption>
+          </figure>
+
+          <!-- RIGHT COLUMN: Engaging editorial biography -->
+          <div class="about-content">
+            <p class="about-lead">
+              I'm Vidyanshi Rajwadha, a Computer Science student specialising in Artificial
+              Intelligence and Machine Learning at Newton School of Technology, a musician,
+              a performer and an aspiring filmmaker.
+            </p>
+
+            <div class="about-body-columns">
+              <p>
+                What fascinates me about AI is humanity's ability to create machines capable
+                of intelligence. To me, it's almost like breathing life into something non-living.
+              </p>
+              <p>
+                I'm creative, hardworking and passionate. I believe in fixing things, exploring
+                possibilities and turning ideas into reality.
+              </p>
+              <p>
+                While technology challenges my intellect, music, theatre and filmmaking fuel
+                my imagination. From building machine learning models and robots to performing
+                on stage, I find joy in creating.
+              </p>
+              <p>
+                My ambition is to become a startup founder and a filmmaker, building meaningful
+                technology and telling stories that leave an impact. Beyond academics, you'll
+                find me singing, dancing, reading, travelling, meeting new people and embracing
+                everything life has to offer.
+              </p>
+            </div>
+
+            <!-- Highlighted Pull-Quote -->
+            <blockquote class="about-pullquote">
+              I don't believe creativity and technology belong in separate worlds. I want to
+              explore what happens when they come together.
+            </blockquote>
+
+            <!-- Compact 2-Block Education Grid -->
+            <div class="education-block">
+              <h3 class="subsection-label">Education</h3>
+              <div class="education-grid">
+                <article class="education-card">
+                  <p class="education-kicker">Technology</p>
+                  <h4>Newton School of Technology</h4>
+                  <p class="education-program">Computer Science &amp; Engineering (AI &amp; ML)</p>
+                  <p class="education-detail">First year, Semester 1</p>
+                </article>
+
+                <article class="education-card education-card-arts">
+                  <p class="education-kicker">Music</p>
+                  <h4>Gandharva Mahavidyalaya</h4>
+                  <p class="education-program">Music Education</p>
+                  <p class="education-detail">
+                    Completing the seventh and final year of my music qualification
+                  </p>
+                  <!-- Exact qualification title intentionally not invented. Add yours here when confirmed. -->
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         SECTION 3: THE ENGINEER
+         Theme: Midnight Navy (#101827) & Engineering Blue (#4169A1)
+         Responsive 2-column project grid & compact skill-tag categories.
+         Note: Unverified details (dates, exact event names, Kaggle metric)
+         are stored in HTML comments rather than visible text.
+         ------------------------------------------------------------------ -->
+    <section id="engineer" class="section section-engineer">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">World I — Logic &amp; Systems</p>
+          <h2 class="section-title">The Engineer</h2>
+          <p class="section-subtitle">
+            Exploring artificial intelligence, machine learning, robotics, and problem-solving.
+          </p>
+        </header>
+
+        <!-- ENGINEERING PROJECTS (2-column responsive grid) -->
+        <div class="projects-wrapper">
+          <h3 class="subsection-title">Selected Projects</h3>
+
+          <div class="projects-grid">
+
+            <!-- Project 1: Autonomous Mobility Bot -->
+            <article class="project-card">
+              <figure class="project-media project-media-cover project-media-mobility">
+                <button
+                  type="button"
+                  class="gallery-trigger project-expand-trigger"
+                  data-lightbox-src="images/engineering/autonomous-mobility-bot.webp"
+                  data-lightbox-alt="Autonomous Mobility Bot prototype on a black test track alongside its real-time lane detection and navigation software interface"
+                  data-lightbox-caption="Autonomous Mobility Bot — Physical test track & real-time lane detection interface"
+                  aria-label="Expand Autonomous Mobility Bot prototype and software interface image"
+                >
+                  <img
+                    src="images/engineering/autonomous-mobility-bot.webp"
+                    alt="Autonomous Mobility Bot prototype on a black test track alongside its real-time lane detection and navigation software interface"
+                    width="1024"
+                    height="681"
+                    class="project-cover-img"
+                    loading="lazy"
+                  >
+                  <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+                </button>
+                <figcaption class="visually-hidden">Autonomous Mobility Bot prototype on a test track with real-time lane detection and navigation interface</figcaption>
+              </figure>
+
+              <div class="project-body">
+                <p class="project-status">Selected for an event at IIT Bombay</p>
+                <h4 class="project-title">Autonomous Mobility Bot</h4>
+                <p class="project-description">
+                  An automated robotic mobility project inspired by Bosch mobility concepts,
+                  exploring autonomous movement and navigation as an independent student build.
+                </p>
+                <!-- Internal note: Add exact competition name, event details, and date here when confirmed. Do not imply official Bosch sponsorship or affiliation. -->
+                <ul class="tag-list" aria-label="Technologies and focus areas">
+                  <li>Robotics</li>
+                  <li>Automation</li>
+                  <li>Arduino</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Project 2: RoboSoccer -->
+            <article class="project-card">
+              <figure class="project-media project-media-real">
+                <!--
+                  Group photograph subject to Vidyanshi's confirmation before public publishing.
+                  Natural 4:3 dimensions preserved (1024x768) so the entire team and cheque stay visible.
+                -->
+                <img
+                  src="images/engineering/robosoccer-yugantar-goal-diggers.jpg"
+                  alt="Team Goal Diggers holding a ₹4,000 Yugantar winner cheque outdoors for RoboSoccer"
+                  width="1024"
+                  height="768"
+                  class="project-photo-img"
+                  loading="lazy"
+                >
+                <figcaption class="visually-hidden">Team Goal Diggers celebrating RoboSoccer victory with a ₹4,000 Yugantar cheque</figcaption>
+              </figure>
+
+              <div class="project-body">
+                <p class="project-status">Second Prize Winner · Team Goal Diggers · ₹4,000 Prize</p>
+                <h4 class="project-title">RoboSoccer</h4>
+                <p class="project-description">
+                  A competitive robotics project at Yugantar combining hardware control,
+                  teamwork with Goal Diggers, and fast decision-making under pressure.
+                </p>
+                <!-- Internal note: Group photo included in local preview subject to permission confirmation before public deployment. -->
+                <ul class="tag-list" aria-label="Technologies and focus areas">
+                  <li>Robotics</li>
+                  <li>Arduino</li>
+                  <li>Hardware Prototyping</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Project 3: Employee Attrition Prediction -->
+            <article class="project-card">
+              <figure class="project-media project-media-cover project-media-attrition">
+                <!-- Project cover artwork (not an actual Orange workflow screenshot) -->
+                <img
+                  src="images/engineering/employee-attrition.webp"
+                  alt="Cover artwork for Employee Attrition Prediction featuring the Kaggle duck, analytical dashboards, and stay or leave prediction paths"
+                  width="538"
+                  height="256"
+                  class="project-cover-img"
+                  loading="lazy"
+                >
+                <figcaption class="visually-hidden">Cover artwork for Employee Attrition Prediction</figcaption>
+              </figure>
+
+              <div class="project-body">
+                <p class="project-status">Kaggle Competition · Score ≈ 0.83</p>
+                <h4 class="project-title">Employee Attrition Prediction</h4>
+                <p class="project-description">
+                  A machine learning project built for a Kaggle competition to predict
+                  employee attrition patterns, achieving a competition score of approximately 0.83.
+                </p>
+                <!-- Internal note: Exact Kaggle evaluation metric is unverified — do not label 0.83 as accuracy until confirmed. -->
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>Python</li>
+                  <li>Orange Data Mining</li>
+                  <li>Machine Learning</li>
+                  <li>Kaggle</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/VDISTHENEXT/-employee-attrition-prediction"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    View on GitHub &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: Thalassemia Phenotype Prediction -->
+            <article class="project-card">
+              <figure class="project-media project-media-cover project-media-thalassemia">
+                <!-- Project cover artwork (not an actual workflow screenshot) -->
+                <img
+                  src="images/engineering/thalassemia-prediction.webp"
+                  alt="Cover artwork for Thalassemia Phenotype Prediction showing a red blood cell, DNA helix, and the Thalassemia Detector AI logo"
+                  width="1024"
+                  height="1024"
+                  class="project-cover-img project-cover-img-light"
+                  loading="lazy"
+                >
+                <figcaption class="visually-hidden">Cover artwork for Thalassemia Phenotype Prediction</figcaption>
+              </figure>
+
+              <div class="project-body">
+                <p class="project-status">Educational Prototype</p>
+                <h4 class="project-title">Thalassemia Phenotype Prediction</h4>
+                <p class="project-description">
+                  An educational machine learning prototype exploring blood report parameters
+                  to classify thalassemia phenotype categories. Not a clinically validated
+                  diagnostic tool.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>Python</li>
+                  <li>Orange Data Mining</li>
+                  <li>Data Analysis</li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- TECHNICAL SKILLS (Compact categories with skill tags — beginner level, no percentages) -->
+        <div class="skills-wrapper">
+          <div class="skills-header">
+            <h3 class="subsection-title">Technical Foundations</h3>
+            <p class="skills-note">
+              Beginner-level toolkit currently growing through first-year CS (AI &amp; ML) coursework and hands-on builds.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-category">
+              <h4 class="skill-category-title">AI &amp; Programming</h4>
+              <ul class="tag-list tag-list-skills">
+                <li>Python</li>
+                <li>Machine Learning</li>
+                <li>Deep Learning</li>
+                <li>Prompt Engineering</li>
+              </ul>
+            </article>
+
+            <article class="skill-category">
+              <h4 class="skill-category-title">Data Science</h4>
+              <ul class="tag-list tag-list-skills">
+                <li>NumPy</li>
+                <li>Pandas</li>
+                <li>Matplotlib</li>
+                <li>Scikit-learn</li>
+                <li>Orange Data Mining</li>
+                <li>Data Analysis</li>
+              </ul>
+            </article>
+
+            <article class="skill-category">
+              <h4 class="skill-category-title">Developer &amp; Robotics</h4>
+              <ul class="tag-list tag-list-skills">
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Kaggle</li>
+                <li>Arduino</li>
+                <li>Robotics</li>
+              </ul>
+            </article>
+
+            <article class="skill-category">
+              <h4 class="skill-category-title">Creative Design</h4>
+              <ul class="tag-list tag-list-skills">
+                <li>Figma</li>
+                <li>Canva</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         SECTION 4: THE ARTIST
+         Theme: Deep Burgundy (#561E32) & Champagne Gold (#D4AC78)
+         Cinematic editorial magazine featuring:
+         - Main singing feature photograph (dark stage curtains blended softly)
+         - Alternating photo & text spreads (Music, Theatre, Filmmaking)
+         - Dedicated Featured Music Release: BARSE (2026) — Beyond the Stage
+         - Live Performances showcase
+         - Selected Honours with expandable award & certificate views
+         ------------------------------------------------------------------ -->
+    <section id="artist" class="section section-artist">
+      <!-- Subtle cinematic film grain & warm ambient light overlay (CSS only, readable) -->
+      <div class="artist-film-grain" aria-hidden="true"></div>
+
+      <div class="container artist-container">
+        <header class="section-header artist-masthead">
+          <p class="section-eyebrow">World II — Story &amp; Stage</p>
+          <h2 class="section-title">The Artist</h2>
+          <p class="section-subtitle">
+            Music, theatre, and filmmaking — telling stories that move people.
+          </p>
+        </header>
+
+        <!-- 1. MAIN CINEMATIC FEATURE PHOTOGRAPH (Green T-shirt, black stage curtains) -->
+        <figure class="artist-feature-spread reveal-on-scroll">
+          <div class="artist-feature-media">
+            <img
+              src="images/artist/singing-feature-green-stage.jpg"
+              alt="Vidyanshi Rajwadha singing into a microphone in a green T-shirt against dark stage curtains"
+              width="665"
+              height="1024"
+              class="artist-feature-img"
+              loading="lazy"
+            >
+            <!-- Soft edge vignette blends the black stage curtains into the burgundy canvas -->
+            <div class="artist-feature-fade" aria-hidden="true"></div>
+          </div>
+
+          <figcaption class="artist-feature-copy">
+            <span class="feature-kicker">Feature Story</span>
+            <h3 class="feature-headline">Seven years in rhythm, melody, and live expression.</h3>
+            <p class="feature-note">
+              Under dim curtains and live microphones, music becomes the language where
+              discipline and raw emotion meet.
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- 2. ALTERNATING EDITORIAL SPREADS: Music · Theatre · Filmmaking -->
+        <div class="artist-magazine-spreads">
+
+          <!-- Spread 1: Music — "Discipline Meets Devotion" (Blue denim singing photo) -->
+          <article class="editorial-spread reveal-on-scroll">
+            <figure class="editorial-spread-media">
+              <img
+                src="images/artist/music-discipline-denim.jpg"
+                alt="Vidyanshi Rajwadha singing passionately in a blue denim outfit in front of illuminated lettering"
+                width="1024"
+                height="976"
+                class="editorial-natural-img"
+                loading="lazy"
+              >
+              <figcaption class="visually-hidden">Music performance against illuminated lettering</figcaption>
+            </figure>
+
+            <div class="editorial-spread-copy">
+              <p class="spread-number">01 · Music</p>
+              <h3 class="spread-title">Discipline Meets Devotion</h3>
+              <p>
+                Currently completing the seventh and final year of formal music education at
+                Gandharva Mahavidyalaya, bringing years of training to live performances and
+                cultural stages.
+              </p>
+              <!-- Internal note: Exact qualification title intentionally not invented. -->
+            </div>
+          </article>
+
+          <!-- Spread 2: Theatre & Acting (Text LEFT · Trophy RIGHT) -->
+          <article class="editorial-spread editorial-spread-reverse reveal-on-scroll">
+            <figure class="editorial-spread-media theatre-trophy-media">
+              <button
+                type="button"
+                class="gallery-trigger certificate-trigger trophy-trigger"
+                data-lightbox-src="images/achievements/verve-25-abhivyakti-trophy.jpg"
+                data-lightbox-alt="Purple and blue Second Runner-up trophy for Verve ’25 Abhivyakti – Aura at Cambridge School, Indirapuram"
+                data-lightbox-caption="Verve ’25 | Abhivyakti – Aura · Second Runner-up · Cambridge School, Indirapuram · 2025"
+                aria-label="Expand Verve ’25 Abhivyakti – Aura trophy photograph"
+              >
+                <img
+                  src="images/achievements/verve-25-abhivyakti-trophy.jpg"
+                  alt="Purple and blue Second Runner-up trophy for Verve ’25 Abhivyakti – Aura at Cambridge School, Indirapuram"
+                  width="777"
+                  height="1024"
+                  class="trophy-vertical-img"
+                  loading="lazy"
+                >
+                <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+              </button>
+              <figcaption class="visually-hidden">Verve ’25 Abhivyakti – Aura Second Runner-up trophy</figcaption>
+            </figure>
+
+            <div class="editorial-spread-copy">
+              <p class="spread-number">02 · Theatre &amp; Acting</p>
+              <h3 class="spread-title">Living Every Frame</h3>
+              <p>
+                Exploring character, emotion, and presence under stage lights — where voice,
+                timing, and live storytelling turn scripts into shared human moments.
+              </p>
+
+              <div class="theatre-honour">
+                <p class="theatre-honour-title">Verve &rsquo;25 | Abhivyakti &ndash; Aura</p>
+                <p class="theatre-honour-detail">
+                  Second Runner-up<br>
+                  Cambridge School, Indirapuram &middot; 2025
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Spread 3: Filmmaking (24 FPS Certificate — expandable on click, ID hidden from copy) -->
+          <article class="editorial-spread reveal-on-scroll">
+            <figure class="editorial-spread-media">
+              <button
+                type="button"
+                class="gallery-trigger certificate-trigger"
+                data-lightbox-src="images/achievements/24-fps-yugantar-certificate.jpg"
+                data-lightbox-alt="24 FPS Second Runner-up certificate awarded to Vidyanshi Rajwadha at Yugantar 2026, Scaler School of Technology"
+                data-lightbox-caption="24 FPS — Second Runner-up (Third Place) · Yugantar 2026, Scaler School of Technology · 29 November 2026"
+                aria-label="Expand 24 FPS filmmaking certificate"
+              >
+                <img
+                  src="images/achievements/24-fps-yugantar-certificate.jpg"
+                  alt="24 FPS Second Runner-up certificate awarded to Vidyanshi Rajwadha at Yugantar 2026, Scaler School of Technology"
+                  width="1024"
+                  height="724"
+                  class="editorial-natural-img"
+                  loading="lazy"
+                >
+                <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+              </button>
+              <figcaption class="editorial-caption">24 FPS · Second Runner-up (Third Place) · Yugantar 2026</figcaption>
+            </figure>
+
+            <div class="editorial-spread-copy">
+              <p class="spread-number">03 · Filmmaking</p>
+              <h3 class="spread-title">Cinema as Storytelling</h3>
+              <p>
+                An aspiring filmmaker drawn to direction, atmosphere, and crafting visual
+                stories that linger long after the credits roll. Recognised as Second
+                Runner-up (Third Place) in <strong>24 FPS</strong> at Yugantar 2026,
+                organised by Scaler School of Technology on 29 November 2026.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- 3. FEATURED MUSIC RELEASE — BARSE (2026) · "Beyond the Stage" -->
+        <section class="music-release-feature reveal-on-scroll" aria-labelledby="barse-heading">
+          <div class="music-release-grid">
+            <figure class="music-release-cover">
+              <img
+                src="images/artist/barse-cover-artwork.jpg"
+                alt="Official square cover artwork for Barse by Emcee Agranshu and Vidyanshi Rajwadha, produced by Northsinc"
+                width="958"
+                height="943"
+                class="release-cover-img"
+                loading="lazy"
+              >
+              <figcaption class="visually-hidden">Official cover artwork for Barse (2026)</figcaption>
+            </figure>
+
+            <div class="music-release-details">
+              <p class="release-eyebrow">Featured Music Release · 2026</p>
+              <h3 id="barse-heading" class="release-heading">Beyond the Stage</h3>
+              <p class="release-title">Barse</p>
+
+              <p class="release-credits">
+                Emcee Agranshu &times; Vidyanshi Rajwadha<br>
+                <span>Produced by Northsinc</span>
+              </p>
+
+              <p class="release-description">
+                A musical collaboration released in 2026, marking another chapter in my
+                journey as an artist.
+              </p>
+
+              <!-- Pure-CSS subtle decorative sound wave (no autoplay audio!) -->
+              <div class="sound-wave" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <!--
+                OPTIONAL STREAMING LINKS (kept hidden until real URLs are provided).
+                To enable a platform link later:
+                1. Replace href="#" with the real song URL.
+                2. Remove the `hidden` attribute from the link (and from .release-links).
+              -->
+              <div class="release-links" hidden>
+                <a href="#" class="release-link" target="_blank" rel="noopener noreferrer" hidden>Spotify</a>
+                <a href="#" class="release-link" target="_blank" rel="noopener noreferrer" hidden>YouTube</a>
+                <a href="#" class="release-link" target="_blank" rel="noopener noreferrer" hidden>Apple Music</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. LIVE PERFORMANCES -->
+        <div class="artist-showcase reveal-on-scroll">
+          <div class="artist-showcase-header">
+            <p class="section-eyebrow">On Stage</p>
+            <h3 class="subsection-title">Live Performances</h3>
+          </div>
+
+          <div class="live-performance-layout">
+            <figure class="live-performance-media">
+              <img
+                src="images/artist/live-stage-glasses.jpg"
+                alt="Vidyanshi Rajwadha singing live on stage wearing glasses and an olive-green top"
+                width="768"
+                height="1024"
+                class="stage-portrait-img"
+                loading="lazy"
+              >
+              <figcaption class="editorial-caption">Live Stage Performance</figcaption>
+            </figure>
+
+            <div class="live-performance-copy">
+              <p class="spread-number">Vocals &middot; Stage Presence</p>
+              <h4 class="spread-title">Under the Lights</h4>
+              <p>
+                Every live performance is a conversation with the room — blending years of
+                classical training with contemporary energy, expression, and honesty behind
+                the microphone.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SELECTED HONOURS & EXPANDABLE AWARD PHOTOGRAPHS -->
+        <div class="artist-awards reveal-on-scroll">
+          <div class="artist-awards-copy">
+            <p class="section-eyebrow">Recognition</p>
+            <h3 class="subsection-title">Selected Honours</h3>
+            <ul class="achievement-highlight-list">
+              <li>
+                <span class="highlight-title">Gandharva Mahavidyalaya</span>
+                <span class="highlight-detail">Completing seven years of formal music education</span>
+              </li>
+              <li>
+                <span class="highlight-title">Yugantar's Got Latent</span>
+                <span class="highlight-detail">Third prize · Scaler School of Technology</span>
+              </li>
+              <li>
+                <span class="highlight-title">RoboSoccer</span>
+                <span class="highlight-detail">Second prize · Team Goal Diggers · ₹4,000</span>
+              </li>
+              <li>
+                <span class="highlight-title">Verve &rsquo;25 | Abhivyakti &ndash; Aura</span>
+                <span class="highlight-detail">Second Runner-up · Cambridge School, Indirapuram · 2025</span>
+              </li>
+              <li>
+                <span class="highlight-title">24 FPS — Filmmaking Competition</span>
+                <span class="highlight-detail">Second Runner-up (Third Place) · Yugantar 2026 · Scaler School of Technology · 29 November 2026</span>
+              </li>
+              <li>
+                <span class="highlight-title">Barse (2026) — Featured Release</span>
+                <span class="highlight-detail">Emcee Agranshu &times; Vidyanshi Rajwadha · Produced by Northsinc</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="artist-awards-photos">
+            <figure class="artist-award-frame artist-award-frame-real">
+              <button
+                type="button"
+                class="gallery-trigger certificate-trigger soft-media-trigger"
+                data-lightbox-src="images/achievements/yugantar-got-latent-award.jpg"
+                data-lightbox-alt="Vidyanshi Rajwadha and co-participants holding a ₹1,000 Yugantar Scaler School of Technology winner cheque"
+                data-lightbox-caption="Yugantar's Got Latent at Scaler School of Technology — Third Prize (₹1,000 cheque bearing Vidyanshi's name)"
+                aria-label="Expand Yugantar's Got Latent award photograph"
+              >
+                <img
+                  src="images/achievements/yugantar-got-latent-award.jpg"
+                  alt="Vidyanshi Rajwadha and co-participants holding a ₹1,000 Yugantar Scaler School of Technology winner cheque"
+                  width="1024"
+                  height="768"
+                  class="award-photo-img"
+                  loading="lazy"
+                >
+                <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+              </button>
+              <figcaption class="editorial-caption">Yugantar's Got Latent · Third Prize · ₹1,000</figcaption>
+            </figure>
+
+            <figure class="artist-award-frame artist-award-frame-real">
+              <!-- Reuses existing RoboSoccer team photograph from The Engineer section (no duplicate file) -->
+              <button
+                type="button"
+                class="gallery-trigger certificate-trigger soft-media-trigger"
+                data-lightbox-src="images/engineering/robosoccer-yugantar-goal-diggers.jpg"
+                data-lightbox-alt="Team Goal Diggers holding a ₹4,000 Yugantar winner cheque outdoors for RoboSoccer"
+                data-lightbox-caption="RoboSoccer · Second Prize · Team Goal Diggers · ₹4,000"
+                aria-label="Expand RoboSoccer Team Goal Diggers award photograph"
+              >
+                <img
+                  src="images/engineering/robosoccer-yugantar-goal-diggers.jpg"
+                  alt="Team Goal Diggers holding a ₹4,000 Yugantar winner cheque outdoors for RoboSoccer"
+                  width="1024"
+                  height="768"
+                  class="award-photo-img"
+                  loading="lazy"
+                >
+                <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+              </button>
+              <figcaption class="editorial-caption">RoboSoccer · Second Prize · Team Goal Diggers · ₹4,000</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         SECTION 5: ACHIEVEMENT TIMELINE
+         Combines technical and artistic milestones.
+         No dates are invented — unknown dates are clearly editable.
+         ------------------------------------------------------------------ -->
+    <section id="achievements" class="section section-achievements">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">Milestones</p>
+          <h2 class="section-title">Achievement Timeline</h2>
+          <p class="section-subtitle">
+            Key moments across both engineering and the performing arts.
+          </p>
+        </header>
+
+        <!-- Ordered list (<ol>) is semantic for a sequence/timeline -->
+        <ol class="timeline">
+          <li class="timeline-item" data-world="engineer">
+            <div class="timeline-content">
+              <span class="timeline-world">The Engineer</span>
+              <!-- Internal note: Add verified date when confirmed. -->
+              <h3 class="timeline-title">Autonomous Mobility Bot — Selected for IIT Bombay Event</h3>
+              <p class="timeline-text">
+                Automated robotic mobility project inspired by Bosch mobility concepts, selected for an event at IIT Bombay.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item timeline-item-has-photo" data-world="engineer">
+            <div class="timeline-content">
+              <span class="timeline-world">The Engineer · Yugantar</span>
+              <!-- Internal note: Confirm exact date printed on the cheque and group photo permission before public publishing. -->
+              <h3 class="timeline-title">RoboSoccer — Second Prize (Team Goal Diggers · ₹4,000)</h3>
+              <p class="timeline-text">
+                Secured second prize at Yugantar with Team Goal Diggers, receiving a ₹4,000 winner cheque.
+              </p>
+            </div>
+            <figure class="timeline-thumb">
+              <img
+                src="images/engineering/robosoccer-yugantar-goal-diggers.jpg"
+                alt="Team Goal Diggers holding a ₹4,000 Yugantar winner cheque for RoboSoccer"
+                width="1024"
+                height="768"
+                class="timeline-thumb-img"
+                loading="lazy"
+              >
+            </figure>
+          </li>
+
+          <li class="timeline-item" data-world="engineer">
+            <div class="timeline-content">
+              <span class="timeline-world">The Engineer · Kaggle</span>
+              <!-- Internal note: Add verified date and confirm exact Kaggle evaluation metric before calling 0.83 accuracy. -->
+              <h3 class="timeline-title">Employee Attrition Prediction — Competition Score ≈ 0.83</h3>
+              <p class="timeline-text">
+                Developed a machine learning solution using Python and Orange Data Mining for a Kaggle competition.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item timeline-item-has-photo" data-world="artist">
+            <div class="timeline-content">
+              <span class="timeline-world">The Artist · Scaler School of Technology</span>
+              <!-- Internal note: Cheque visibly shows 29/11/2026 — please confirm date before locking publicly. -->
+              <h3 class="timeline-title">Yugantar's Got Latent — Third Prize (₹1,000)</h3>
+              <p class="timeline-text">
+                Won third prize at Yugantar's Got Latent at Scaler School of Technology, awarded a ₹1,000 cheque bearing Vidyanshi's name.
+              </p>
+            </div>
+            <figure class="timeline-thumb">
+              <img
+                src="images/achievements/yugantar-got-latent-award.jpg"
+                alt="Vidyanshi Rajwadha and co-participants holding a ₹1,000 Yugantar Scaler School of Technology cheque"
+                width="1024"
+                height="768"
+                class="timeline-thumb-img"
+                loading="lazy"
+              >
+            </figure>
+          </li>
+
+          <li class="timeline-item timeline-item-has-photo reveal-on-scroll" data-world="artist">
+            <div class="timeline-content">
+              <span class="timeline-world">The Artist · Music Release · 2026</span>
+              <h3 class="timeline-title">Barse — Official Release</h3>
+              <p class="timeline-text">
+                Emcee Agranshu &times; Vidyanshi Rajwadha, produced by Northsinc.
+                A musical collaboration released in 2026.
+              </p>
+            </div>
+            <figure class="timeline-thumb">
+              <img
+                src="images/artist/barse-cover-artwork.jpg"
+                alt="Official cover artwork for Barse by Emcee Agranshu and Vidyanshi Rajwadha"
+                width="958"
+                height="943"
+                class="timeline-thumb-img timeline-thumb-square"
+                loading="lazy"
+              >
+            </figure>
+          </li>
+
+          <li class="timeline-item timeline-item-has-photo reveal-on-scroll" data-world="artist">
+            <div class="timeline-content">
+              <span class="timeline-world">The Artist · Yugantar 2026 · 29 November 2026</span>
+              <h3 class="timeline-title">24 FPS — Second Runner-up (Third Place)</h3>
+              <p class="timeline-text">
+                Awarded Second Runner-up in the 24 FPS filmmaking competition at Yugantar 2026,
+                organised by Scaler School of Technology on 29 November 2026.
+              </p>
+            </div>
+            <figure class="timeline-thumb">
+              <button
+                type="button"
+                class="gallery-trigger certificate-trigger"
+                data-lightbox-src="images/achievements/24-fps-yugantar-certificate.jpg"
+                data-lightbox-alt="24 FPS Second Runner-up certificate awarded to Vidyanshi Rajwadha at Yugantar 2026, Scaler School of Technology"
+                data-lightbox-caption="24 FPS — Second Runner-up (Third Place) · Yugantar 2026, Scaler School of Technology · 29 November 2026"
+                aria-label="Expand 24 FPS filmmaking certificate"
+              >
+                <img
+                  src="images/achievements/24-fps-yugantar-certificate.jpg"
+                  alt="24 FPS Second Runner-up certificate awarded to Vidyanshi Rajwadha at Yugantar 2026"
+                  width="1024"
+                  height="724"
+                  class="timeline-thumb-img"
+                  loading="lazy"
+                >
+                <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+              </button>
+            </figure>
+          </li>
+
+          <li class="timeline-item timeline-item-has-photo reveal-on-scroll" data-world="artist">
+            <div class="timeline-content">
+              <span class="timeline-world">The Artist · Theatre · 2025</span>
+              <h3 class="timeline-title">Verve &rsquo;25 | Abhivyakti &ndash; Aura — Second Runner-up</h3>
+              <p class="timeline-text">
+                Awarded Second Runner-up at Verve &rsquo;25 | Abhivyakti &ndash; Aura,
+                Cambridge School, Indirapuram (2025).
+              </p>
+            </div>
+            <figure class="timeline-thumb">
+              <button
+                type="button"
+                class="gallery-trigger certificate-trigger soft-media-trigger"
+                data-lightbox-src="images/achievements/verve-25-abhivyakti-trophy.jpg"
+                data-lightbox-alt="Purple and blue Second Runner-up trophy for Verve ’25 Abhivyakti – Aura at Cambridge School, Indirapuram"
+                data-lightbox-caption="Verve ’25 | Abhivyakti – Aura · Second Runner-up · Cambridge School, Indirapuram · 2025"
+                aria-label="Expand Verve ’25 Abhivyakti – Aura trophy photograph"
+              >
+                <img
+                  src="images/achievements/verve-25-abhivyakti-trophy.jpg"
+                  alt="Purple and blue Second Runner-up trophy for Verve ’25 Abhivyakti – Aura"
+                  width="777"
+                  height="1024"
+                  class="timeline-thumb-img timeline-thumb-portrait"
+                  loading="lazy"
+                >
+                <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+              </button>
+            </figure>
+          </li>
+
+          <li class="timeline-item" data-world="artist">
+            <div class="timeline-content">
+              <span class="timeline-world">The Artist · Ongoing</span>
+              <h3 class="timeline-title">Gandharva Mahavidyalaya — 7th &amp; Final Year</h3>
+              <p class="timeline-text">
+                Completing seven years of formal music education alongside live performances.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         SECTION 6: PHOTO GALLERY
+         Responsive photography gallery with 8 category filters and a
+         native HTML <dialog> lightbox modal for enlarged views.
+         ------------------------------------------------------------------ -->
+    <section id="gallery" class="section section-gallery">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">Visual Journal</p>
+          <h2 class="section-title">Photo Gallery</h2>
+          <p class="section-subtitle">
+            Frames from labs, stages, competitions, and everyday moments. Click any photograph to expand.
+          </p>
+        </header>
+
+        <!-- Category Filter Buttons (interactive filtering powered by script.js) -->
+        <div class="gallery-filters" role="group" aria-label="Filter gallery by category">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="engineering">Engineering</button>
+          <button type="button" class="filter-btn" data-filter="robotics">Robotics</button>
+          <button type="button" class="filter-btn" data-filter="competitions">Competitions</button>
+          <button type="button" class="filter-btn" data-filter="music">Music</button>
+          <button type="button" class="filter-btn" data-filter="theatre">Theatre</button>
+          <button type="button" class="filter-btn" data-filter="filmmaking">Filmmaking</button>
+          <button type="button" class="filter-btn" data-filter="achievements">Achievements</button>
+          <button type="button" class="filter-btn" data-filter="personal">Personal moments</button>
+        </div>
+
+        <!-- Gallery Items Grid -->
+        <div class="gallery-grid">
+          <!-- REAL PHOTO 1: RoboSoccer / Goal Diggers (Engineering, Robotics, Competitions) -->
+          <figure class="gallery-item gallery-item-real" data-category="engineering robotics competitions">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/engineering/robosoccer-yugantar-goal-diggers.jpg"
+              data-lightbox-alt="Team Goal Diggers holding a ₹4,000 Yugantar winner cheque outdoors for RoboSoccer"
+              data-lightbox-caption="RoboSoccer at Yugantar — Second Prize, Team Goal Diggers (₹4,000 cheque)"
+              aria-label="Expand RoboSoccer Goal Diggers photograph"
+            >
+              <img
+                src="images/engineering/robosoccer-yugantar-goal-diggers.jpg"
+                alt="Team Goal Diggers holding a ₹4,000 Yugantar winner cheque outdoors for RoboSoccer"
+                width="1024"
+                height="768"
+                class="gallery-img"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Engineering · RoboSoccer — Team Goal Diggers (₹4,000)</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 2: Yugantar's Got Latent Award (Achievements) -->
+          <figure class="gallery-item gallery-item-real" data-category="achievements competitions">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/achievements/yugantar-got-latent-award.jpg"
+              data-lightbox-alt="Vidyanshi Rajwadha and co-participants holding a ₹1,000 Yugantar Scaler School of Technology winner cheque"
+              data-lightbox-caption="Yugantar's Got Latent at Scaler School of Technology — Third Prize (₹1,000 cheque bearing Vidyanshi's name)"
+              aria-label="Expand Yugantar's Got Latent award photograph"
+            >
+              <img
+                src="images/achievements/yugantar-got-latent-award.jpg"
+                alt="Vidyanshi Rajwadha and co-participants holding a ₹1,000 Yugantar Scaler School of Technology winner cheque"
+                width="1024"
+                height="768"
+                class="gallery-img"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Achievements · Yugantar's Got Latent (₹1,000)</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 3: About Me Outdoor Portrait (Personal moments) -->
+          <figure class="gallery-item gallery-item-real" data-category="personal">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/portraits/about-portrait.jpg"
+              data-lightbox-alt="Vidyanshi Rajwadha smiling in a black outfit surrounded by lush greenery"
+              data-lightbox-caption="Personal moment — Outdoors in nature"
+              aria-label="Expand personal portrait photograph"
+            >
+              <img
+                src="images/portraits/about-portrait.jpg"
+                alt="Vidyanshi Rajwadha smiling in a black outfit surrounded by lush greenery"
+                width="1024"
+                height="1024"
+                class="gallery-img gallery-img-top"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Personal moments — Outdoors</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 4: Singing Feature (Green T-shirt, Black Stage Curtains) -->
+          <figure class="gallery-item gallery-item-real" data-category="music">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/artist/singing-feature-green-stage.jpg"
+              data-lightbox-alt="Vidyanshi Rajwadha singing into a microphone in a green T-shirt against dark stage curtains"
+              data-lightbox-caption="Live Vocal Performance — Stage Feature"
+              aria-label="Expand stage singing photograph"
+            >
+              <img
+                src="images/artist/singing-feature-green-stage.jpg"
+                alt="Vidyanshi Rajwadha singing into a microphone in a green T-shirt against dark stage curtains"
+                width="665"
+                height="1024"
+                class="gallery-img gallery-img-top"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Music — Live Stage Feature</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 5: Music — Blue Denim against Illuminated Lettering -->
+          <figure class="gallery-item gallery-item-real" data-category="music">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/artist/music-discipline-denim.jpg"
+              data-lightbox-alt="Vidyanshi Rajwadha singing passionately in a blue denim outfit in front of illuminated lettering"
+              data-lightbox-caption="Music — Discipline Meets Devotion"
+              aria-label="Expand denim music performance photograph"
+            >
+              <img
+                src="images/artist/music-discipline-denim.jpg"
+                alt="Vidyanshi Rajwadha singing passionately in a blue denim outfit in front of illuminated lettering"
+                width="1024"
+                height="976"
+                class="gallery-img gallery-img-top"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Music — Discipline Meets Devotion</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 6: Live Stage Performance (Glasses & Olive-Green Top) -->
+          <figure class="gallery-item gallery-item-real" data-category="music">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/artist/live-stage-glasses.jpg"
+              data-lightbox-alt="Vidyanshi Rajwadha singing live on stage wearing glasses and an olive-green top"
+              data-lightbox-caption="Live Stage Performance"
+              aria-label="Expand live stage performance photograph"
+            >
+              <img
+                src="images/artist/live-stage-glasses.jpg"
+                alt="Vidyanshi Rajwadha singing live on stage wearing glasses and an olive-green top"
+                width="768"
+                height="1024"
+                class="gallery-img gallery-img-top"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Music — Live Stage Performance</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 7: Barse (2026) Official Cover Artwork -->
+          <figure class="gallery-item gallery-item-real" data-category="music achievements">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/artist/barse-cover-artwork.jpg"
+              data-lightbox-alt="Official square cover artwork for Barse by Emcee Agranshu and Vidyanshi Rajwadha, produced by Northsinc"
+              data-lightbox-caption="Barse (2026) — Emcee Agranshu × Vidyanshi Rajwadha · Produced by Northsinc"
+              aria-label="Expand Barse cover artwork"
+            >
+              <img
+                src="images/artist/barse-cover-artwork.jpg"
+                alt="Official square cover artwork for Barse by Emcee Agranshu and Vidyanshi Rajwadha, produced by Northsinc"
+                width="958"
+                height="943"
+                class="gallery-img gallery-img-square"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Music · Barse (2026) — Cover Artwork</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 8: 24 FPS Filmmaking Certificate (Yugantar 2026) -->
+          <figure class="gallery-item gallery-item-real" data-category="filmmaking achievements competitions">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="images/achievements/24-fps-yugantar-certificate.jpg"
+              data-lightbox-alt="24 FPS Second Runner-up certificate awarded to Vidyanshi Rajwadha at Yugantar 2026, Scaler School of Technology"
+              data-lightbox-caption="24 FPS — Second Runner-up (Third Place) · Yugantar 2026, Scaler School of Technology · 29 November 2026"
+              aria-label="Expand 24 FPS filmmaking certificate"
+            >
+              <img
+                src="images/achievements/24-fps-yugantar-certificate.jpg"
+                alt="24 FPS Second Runner-up certificate awarded to Vidyanshi Rajwadha at Yugantar 2026, Scaler School of Technology"
+                width="1024"
+                height="724"
+                class="gallery-img"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Filmmaking · 24 FPS — Second Runner-up (29 Nov 2026)</figcaption>
+          </figure>
+
+          <!-- REAL PHOTO 9: Verve '25 | Abhivyakti – Aura Trophy (Theatre & Achievements) -->
+          <figure class="gallery-item gallery-item-real" data-category="theatre achievements">
+            <button
+              type="button"
+              class="gallery-trigger soft-media-trigger"
+              data-lightbox-src="images/achievements/verve-25-abhivyakti-trophy.jpg"
+              data-lightbox-alt="Purple and blue Second Runner-up trophy for Verve ’25 Abhivyakti – Aura at Cambridge School, Indirapuram"
+              data-lightbox-caption="Verve ’25 | Abhivyakti – Aura · Second Runner-up · Cambridge School, Indirapuram · 2025"
+              aria-label="Expand Verve ’25 Abhivyakti – Aura trophy photograph"
+            >
+              <img
+                src="images/achievements/verve-25-abhivyakti-trophy.jpg"
+                alt="Purple and blue Second Runner-up trophy for Verve ’25 Abhivyakti – Aura at Cambridge School, Indirapuram"
+                width="777"
+                height="1024"
+                class="gallery-img gallery-img-contain"
+                loading="lazy"
+              >
+              <span class="gallery-expand-hint" aria-hidden="true">Expand</span>
+            </button>
+            <figcaption>Theatre · Verve &rsquo;25 | Abhivyakti &ndash; Aura</figcaption>
+          </figure>
+        </div>
+
+        <!--
+          Native HTML5 <dialog> element for the enlarged photo lightbox.
+          Clicking any real gallery photograph opens this dialog with
+          the enlarged photo, its caption, and keyboard Escape support!
+        -->
+        <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Enlarged gallery photograph">
+          <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close enlarged view">
+            Close &times;
+          </button>
+          <div id="lightbox-content" class="lightbox-content">
+            <!-- Populated dynamically by script.js when a photo is clicked -->
+          </div>
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         SECTION 7: CONTACT
+         Clean, minimal social links in champagne gold (no raw URLs shown).
+         ------------------------------------------------------------------ -->
+    <section id="contact" class="section section-contact">
+      <div class="container contact-minimal">
+        <h2 class="contact-heading">Connect With Me</h2>
+
+        <ul class="social-links" aria-label="Social media profiles">
+          <li>
+            <a
+              href="https://github.com/VDISTHENEXT"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub (opens in a new tab)"
+            >
+              <span class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                  <path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.96c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z"/>
+                </svg>
+              </span>
+              <span class="social-name">GitHub</span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.linkedin.com/in/vidyanshi-rajwadha/"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn (opens in a new tab)"
+            >
+              <span class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                </svg>
+              </span>
+              <span class="social-name">LinkedIn</span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.instagram.com/iamvidyanshiofficial/"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram (opens in a new tab)"
+            >
+              <span class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="social-name">Instagram</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       Includes the VD logo and signature tagline.
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">VD</p>
+      <p class="footer-tagline">A mind for machines. A soul for the stage.</p>
+      <p class="footer-meta">Vidyanshi Rajwadha · Built with HTML5, CSS3 &amp; Vanilla JavaScript</p>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,2578 @@
+/*
+  ========================================================================
+  PROJECT: VD Portfolio — Two Worlds, One Identity
+  FILE:    style.css
+  PHASE:   2 — Colour System, Typography, Navigation & Dual-Identity Hero
+  ========================================================================
+
+  This file styles:
+  1. Your colour palette and typography system (CSS Variables inside :root)
+  2. Smooth baseline reset & accessibility helpers
+  3. Minimal, luxurious horizontal navigation bar with the VD monogram
+  4. Full-screen, symmetrical dual-identity hero section:
+       - Left half:  Deep Burgundy (#561E32) + subtle theatrical lighting
+       - Right half: Midnight Navy (#101827) + understated circuitry
+       - Centre:     Portrait placeholder overlapping both halves
+       - Above:      Full name — Vidyanshi Rajwadha
+       - Sides:      "The Artist" (left) & "The Engineer" (right)
+       - Below:      Signature tagline + subtle identity line
+  5. Responsive adaptations for tablet and mobile screens
+  6. Clean, restrained base styles for sections below the hero
+     (Full section designs for Engineer & Artist arrive in Phase 3,
+      and project cards, skills, timeline & gallery arrive in Phase 4!)
+*/
+
+
+/* ========================================================================
+   1. DESIGN TOKENS (CSS Custom Properties)
+   Change a single value here to update it across the entire portfolio.
+   ======================================================================== */
+:root {
+  /* Primary Brand Palette */
+  --color-burgundy: #561E32;
+  --color-burgundy-deep: #34111E;
+  --color-midnight-navy: #101827;
+  --color-navy-deep: #0B111C;
+  --color-engineering-blue: #4169A1;
+  --color-champagne-gold: #D4AC78;
+  --color-warm-ivory: #F5EDE0;
+  --color-near-black: #101014;
+
+  /* Subtle Translucent Tones (for hairlines, borders & quiet text) */
+  --color-ivory-muted: rgba(245, 237, 224, 0.72);
+  --color-ivory-soft: rgba(245, 237, 224, 0.5);
+  --color-gold-hairline: rgba(212, 172, 120, 0.34);
+  --color-gold-soft: rgba(212, 172, 120, 0.16);
+
+  /* Typography Families (with graceful offline system fallbacks) */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --nav-height: 4.5rem;
+  --content-max-width: 72rem;
+
+  /* Motion Curves */
+  --transition-cinematic: 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-quick: 220ms ease;
+}
+
+
+/* ========================================================================
+   2. RESET & BASELINE STYLES
+   Gives every browser a predictable starting point.
+   ======================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Smoothly glides to #artist, #engineer, #about, etc. when clicking links */
+  scroll-behavior: smooth;
+  background-color: var(--color-near-black);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-warm-ivory);
+  background-color: var(--color-near-black);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Clear gold focus outline for keyboard navigation (Tab key) */
+:focus-visible {
+  outline: 1.5px solid var(--color-champagne-gold);
+  outline-offset: 4px;
+}
+
+/* Keeps text available to screen readers while hiding it visually */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessibility skip link: appears cleanly when a keyboard user tabs in */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background-color: var(--color-warm-ivory);
+  color: var(--color-near-black);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: top var(--transition-quick);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+
+/* ========================================================================
+   3. MINIMAL HORIZONTAL NAVIGATION BAR
+   Sits cleanly over the top of the dual-identity hero.
+   ======================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  /* Subtle translucent veil keeps links crisp against both halves & on scroll */
+  background: rgba(16, 16, 20, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 172, 120, 0.14);
+}
+
+.site-nav {
+  max-width: 90rem;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3.5vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Top-left VD Monogram Logo */
+.brand-logo {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--color-champagne-gold);
+  white-space: nowrap;
+  padding-right: 0.25rem;
+  transition: opacity var(--transition-quick);
+}
+
+.brand-logo:hover {
+  opacity: 0.8;
+}
+
+/* Hidden on desktop; ready to become an interactive toggle in Phase 5 */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: var(--color-warm-ivory);
+  border: 1px solid var(--color-gold-hairline);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Horizontal desktop links */
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.8vw, 1.75rem);
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ivory-muted);
+  white-space: nowrap;
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color var(--transition-quick);
+}
+
+/* Subtle champagne-gold hairline underline sliding in on hover */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-champagne-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-quick);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--color-warm-ivory);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Quiet outlined Download Résumé button (preserved for future use when hidden is removed) */
+.nav-resume-item[hidden] {
+  display: none;
+}
+
+.nav-resume-btn {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+  background: transparent;
+  border: 1px solid var(--color-gold-hairline);
+  padding: 0.48rem 0.9rem;
+  white-space: nowrap;
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+
+/* ========================================================================
+   4. SYMMETRICAL DUAL-IDENTITY HERO SECTION
+   - Fits comfortably inside a single desktop viewport (100svh)
+   - Uses CSS Grid so the portrait sits at the EXACT centre seam
+   - Hovering left or right illuminates that world while keeping the
+     central portrait completely still
+   ======================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate; /* Keeps backdrop z-index layers neatly contained inside .hero */
+  min-height: 100svh;
+  /* Reserve space for the fixed nav bar at top, balanced padding below */
+  padding: calc(var(--nav-height) + clamp(0.75rem, 2.2vh, 1.85rem))
+           clamp(1.25rem, 4vw, 3.5rem)
+           clamp(1rem, 3vh, 2.25rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ---------- 4A. Split 50/50 Background ---------- */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none; /* Clicks pass straight through to the links */
+}
+
+.hero-backdrop-half {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Softly hides internal edges where the two hero halves meet */
+.hero-backdrop-artist {
+  background-color: var(--color-burgundy);
+  box-shadow: inset 0 0 140px rgba(52, 17, 30, 0.6);
+}
+
+/* Soft theatrical spotlight beam from upper-left with gentle ambient breathing */
+.artist-spotlight {
+  position: absolute;
+  inset: -6%;
+  background: radial-gradient(
+    ellipse 68% 62% at 38% 36%,
+    rgba(176, 62, 98, 0.22) 0%,
+    rgba(212, 172, 120, 0.08) 38%,
+    transparent 72%
+  );
+  opacity: 0.78;
+  transition: opacity var(--transition-cinematic);
+  animation: ambientDriftLeft 18s ease-in-out infinite alternate;
+}
+
+/* Flowing musical soundwaves converging toward the central VD monogram */
+.artist-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+  transition: opacity var(--transition-cinematic);
+}
+
+.wave-line {
+  stroke-dasharray: 24 10 140 12;
+  animation: waveFlow 14s linear infinite;
+}
+
+.wave-2 { animation-duration: 17s; animation-delay: -3s; }
+.wave-3 { animation-duration: 20s; animation-delay: -6s; }
+.wave-4 { animation-duration: 23s; animation-delay: -9s; }
+.wave-5 { animation-duration: 19s; animation-delay: -4s; }
+
+/* Delicate rising cinematic particles on the Artist side */
+.artist-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--color-champagne-gold);
+  opacity: 0;
+  animation: particleFloat 11s ease-in-out infinite;
+}
+
+.p1 { width: 3px; height: 3px; left: 16%; top: 72%; animation-delay: 0s; }
+.p2 { width: 2px; height: 2px; left: 28%; top: 58%; animation-delay: 2.2s; animation-duration: 13s; }
+.p3 { width: 3.5px; height: 3.5px; left: 42%; top: 78%; animation-delay: 4.5s; animation-duration: 12s; }
+.p4 { width: 2px; height: 2px; left: 62%; top: 64%; animation-delay: 1.4s; animation-duration: 14s; }
+.p5 { width: 2.5px; height: 2.5px; left: 74%; top: 34%; animation-delay: 5.8s; animation-duration: 10s; }
+.p6 { width: 2px; height: 2px; left: 22%; top: 28%; animation-delay: 7.2s; animation-duration: 15s; }
+
+/* Right half: Midnight Navy for The Engineer */
+.hero-backdrop-engineer {
+  background-color: var(--color-midnight-navy);
+  box-shadow: inset 0 0 140px rgba(11, 17, 28, 0.6);
+}
+
+/* Subtle engineering-blue ambient light with gentle ambient breathing */
+.engineer-glow {
+  position: absolute;
+  inset: -6%;
+  background: radial-gradient(
+    ellipse 68% 62% at 62% 36%,
+    rgba(65, 105, 161, 0.28) 0%,
+    rgba(65, 105, 161, 0.08) 42%,
+    transparent 74%
+  );
+  opacity: 0.78;
+  transition: opacity var(--transition-cinematic);
+  animation: ambientDriftRight 20s ease-in-out infinite alternate;
+}
+
+/* Circuit patterns & neural network lines converging toward the central VD monogram */
+.engineer-neural {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+  transition: opacity var(--transition-cinematic);
+}
+
+.circuit-line {
+  stroke-dasharray: 180 14 36 10;
+  animation: circuitFlow 16s linear infinite;
+}
+
+.c2 { animation-duration: 21s; animation-delay: -5s; }
+.c3 { animation-duration: 18s; animation-delay: -8s; }
+.c4 { animation-duration: 24s; animation-delay: -11s; }
+
+.neural-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 4.2s ease-in-out infinite;
+}
+
+.n2 { animation-delay: 0.7s; }
+.n3 { animation-delay: 1.4s; }
+.n4 { animation-delay: 2.1s; }
+.n5 { animation-delay: 2.8s; }
+.n6 { animation-delay: 3.5s; }
+.n7 { animation-delay: 1.1s; }
+.n8 { animation-delay: 2.4s; }
+.n9 { animation-delay: 0.4s; }
+
+/* Smooth burgundy-to-midnight-blue transition replacing any harsh line */
+.hero-center-blend {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: clamp(220px, 34vw, 480px);
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(78, 25, 44, 0) 0%,
+    rgba(78, 25, 44, 0.72) 26%,
+    rgba(42, 24, 46, 0.92) 50%,
+    rgba(13, 21, 36, 0.72) 74%,
+    rgba(13, 21, 36, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle cursor-responsive lighting updated gently by script.js */
+.hero-cursor-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    560px circle at var(--cursor-x, 50%) var(--cursor-y, 48%),
+    rgba(212, 172, 120, 0.085) 0%,
+    rgba(212, 172, 120, 0.02) 42%,
+    transparent 70%
+  );
+  transition: background 180ms ease-out;
+}
+
+/* Soft cinema vignette deepens outer edges so eyes lock onto VD */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 76% 74% at 50% 48%, transparent 50%, rgba(8, 8, 12, 0.52) 100%),
+    linear-gradient(to bottom, rgba(8, 8, 12, 0.3) 0%, transparent 18%, transparent 84%, rgba(16, 16, 20, 0.56) 100%);
+}
+
+/* Ultra-subtle 35mm movie-poster film grain */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='hg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23hg)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 4B. Pure-CSS Hover Illumination ---------- */
+.hero:has(.hero-side-artist:hover) .artist-spotlight,
+.hero:has(.hero-side-artist:focus-visible) .artist-spotlight,
+.hero:has(.hero-side-artist:hover) .artist-waves,
+.hero:has(.hero-side-artist:focus-visible) .artist-waves {
+  opacity: 1;
+}
+
+.hero:has(.hero-side-artist:hover) .hero-backdrop-artist,
+.hero:has(.hero-side-artist:focus-visible) .hero-backdrop-artist {
+  filter: brightness(1.12);
+}
+
+.hero:has(.hero-side-engineer:hover) .engineer-glow,
+.hero:has(.hero-side-engineer:focus-visible) .engineer-glow,
+.hero:has(.hero-side-engineer:hover) .engineer-neural,
+.hero:has(.hero-side-engineer:focus-visible) .engineer-neural {
+  opacity: 1;
+}
+
+.hero:has(.hero-side-engineer:hover) .hero-backdrop-engineer,
+.hero:has(.hero-side-engineer:focus-visible) .hero-backdrop-engineer {
+  filter: brightness(1.14);
+}
+
+.hero:has(.hero-side:hover) .monogram-ring-inner,
+.hero:has(.hero-side:focus-visible) .monogram-ring-inner {
+  border-color: rgba(212, 172, 120, 0.56);
+}
+
+.hero-backdrop-half {
+  transition: filter var(--transition-cinematic);
+}
+
+/* ---------- 4C. Prominent Champagne-Gold Name Above Monogram ---------- */
+.hero-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: clamp(0.35rem, 1.4vh, 0.95rem);
+  animation: heroFadeUp 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-eyebrow {
+  margin: 0 0 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.eyebrow-rule {
+  display: inline-block;
+  width: clamp(1.25rem, 3vw, 2.75rem);
+  height: 1px;
+  background-color: rgba(212, 172, 120, 0.52);
+}
+
+.hero-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.3vw, 3.85rem);
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  line-height: 1.04;
+  color: var(--color-champagne-gold);
+  text-shadow: 0 6px 28px rgba(8, 8, 12, 0.52);
+}
+
+/* ---------- 4D. Symmetrical 3-Column Typographic Stage ---------- */
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3.75rem);
+}
+
+.hero-side {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vh, 1.5rem) clamp(0.25rem, 1vw, 0.75rem);
+  transition: opacity var(--transition-cinematic);
+  animation: heroFadeUp 1000ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.hero-side-artist {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.hero-side-engineer {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-side-label {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 4.5vw, 4.45rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--color-warm-ivory);
+  text-shadow: 0 4px 24px rgba(8, 8, 14, 0.65);
+  transition: color var(--transition-cinematic),
+              letter-spacing var(--transition-cinematic),
+              text-shadow var(--transition-cinematic);
+}
+
+.hero-side-artist .hero-side-label {
+  font-style: italic;
+}
+
+.hero-side-rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: clamp(0.6rem, 1.4vh, 0.9rem) 0;
+  background-color: var(--color-champagne-gold);
+  opacity: 0.7;
+  transition: width var(--transition-cinematic), opacity var(--transition-cinematic);
+}
+
+.hero-side-hint {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ivory-muted);
+}
+
+.hero-side-cta {
+  margin-top: 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+  opacity: 0.92;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(212, 172, 120, 0.45);
+  transition: opacity var(--transition-cinematic), color var(--transition-cinematic), border-color var(--transition-cinematic);
+}
+
+.hero-side:hover .hero-side-label,
+.hero-side:focus-visible .hero-side-label {
+  color: #FFFFFF;
+  text-shadow: 0 4px 30px rgba(212, 172, 120, 0.28);
+}
+
+.hero-side:hover .hero-side-rule,
+.hero-side:focus-visible .hero-side-rule {
+  width: 5.5rem;
+  opacity: 1;
+}
+
+.hero-side:hover .hero-side-cta,
+.hero-side:focus-visible .hero-side-cta {
+  opacity: 1;
+  color: var(--color-warm-ivory);
+  border-color: var(--color-champagne-gold);
+}
+
+/* ---------- 4E. Central Luxury Champagne-Gold VD Monogram & Rings ---------- */
+.hero-monogram-center {
+  position: relative;
+  z-index: 3;
+  width: min(clamp(230px, 28vw, 390px), 44vh);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: heroMonogramEnter 1250ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+/* Warm atmospheric golden halo behind the monogram where both worlds converge */
+.monogram-halo {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(212, 172, 120, 0.14) 0%,
+    rgba(86, 30, 50, 0.18) 38%,
+    rgba(16, 24, 39, 0.1) 58%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+/* Delicate concentric rings — outer dashed ring rotates very slowly */
+.monogram-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.monogram-ring-outer {
+  inset: 0;
+  border: 1px dashed rgba(212, 172, 120, 0.28);
+  animation: ringRotate 68s linear infinite;
+}
+
+.monogram-ring-inner {
+  inset: 7%;
+  border: 1px solid rgba(212, 172, 120, 0.34);
+  transition: border-color var(--transition-cinematic);
+}
+
+/* Monumental serif VD monogram */
+.hero-monogram-mark {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-size: min(clamp(5.6rem, 12.2vw, 11.2rem), 19vh);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  color: var(--color-champagne-gold);
+  text-shadow:
+    0 8px 34px rgba(8, 8, 12, 0.58),
+    0 0 42px rgba(212, 172, 120, 0.16);
+  user-select: none;
+}
+
+/* ---------- 4F. Tagline Positioned Cleanly Below the Monogram ---------- */
+.hero-footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-top: clamp(0.45rem, 1.4vh, 1rem);
+  text-shadow: 0 2px 16px rgba(8, 8, 12, 0.55);
+  animation: heroFadeUp 1050ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.hero-tagline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.72rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.03em;
+  color: var(--color-warm-ivory);
+}
+
+.hero-secondary-tagline {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+/* Quiet typing slot — activated with vanilla JS in Phase 5 */
+.hero-typing-wrapper {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ivory-soft);
+}
+
+.hero-typing-text {
+  color: var(--color-ivory-muted);
+}
+
+
+/* ========================================================================
+   5. SUBTLE CINEMATIC ENTRANCE & SCROLL REVEAL ANIMATIONS
+   Automatically disabled if the visitor prefers reduced motion.
+   ======================================================================== */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle scale + fade entrance for the central VD monogram & rings */
+@keyframes heroMonogramEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Glacial astrolabe rotation on the outer golden dotted ring */
+@keyframes ringRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth musical wave flow converging toward the VD monogram */
+@keyframes waveFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -372;
+  }
+}
+
+/* Delicate rising cinematic dust particles on the Artist side */
+@keyframes particleFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 14px) scale(0.8);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, -46px) scale(1.1);
+  }
+}
+
+/* Subtle circuit signal drift converging toward VD */
+@keyframes circuitFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 240;
+  }
+}
+
+/* Gentle breathing pulse on neural network nodes */
+@keyframes nodePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.4);
+  }
+}
+
+/* Slow, subtle atmospheric breathing behind left & right worlds */
+@keyframes ambientDriftLeft {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(18px, -12px) scale(1.06);
+  }
+}
+
+@keyframes ambientDriftRight {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-18px, 12px) scale(1.06);
+  }
+}
+
+/* Subtle reveal triggered by IntersectionObserver in script.js */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ========================================================================
+   6. SHARED SECTION & EDITORIAL UTILITIES
+   Used consistently across About, Engineer, Artist, and future phases.
+   ======================================================================== */
+.container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section {
+  padding: clamp(4.5rem, 9vw, 7rem) 0;
+  /* Keeps fixed navbar from covering the section title after clicking a nav link */
+  scroll-margin-top: var(--nav-height);
+  border-top: 1px solid rgba(212, 172, 120, 0.12);
+}
+
+.section-header {
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.section-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--color-warm-ivory);
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--color-ivory-muted);
+  max-width: 42rem;
+  font-size: 1.02rem;
+}
+
+.subsection-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-warm-ivory);
+  margin: 0 0 1.25rem;
+}
+
+.subsection-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+  margin: 0 0 1rem;
+}
+
+/* Reusable image & placeholder styles for Phase 6 manual photo replacement */
+.editorial-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.editorial-caption {
+  margin-top: 0.65rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ivory-soft);
+}
+
+.section .photo-placeholder {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  border: 1px dashed rgba(212, 172, 120, 0.3);
+  background-color: rgba(16, 16, 20, 0.28);
+  transition: border-color var(--transition-quick), background-color var(--transition-quick);
+}
+
+.placeholder-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-warm-ivory);
+}
+
+.placeholder-path {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-ivory-soft);
+  word-break: break-word;
+}
+
+/* Shared pill/tag styling (used for project technologies & skills) */
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag-list li {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.32rem 0.72rem;
+  border-radius: 2px;
+  color: var(--color-warm-ivory);
+  background-color: rgba(65, 105, 161, 0.14);
+  border: 1px solid rgba(65, 105, 161, 0.36);
+}
+
+
+/* ========================================================================
+   7. SECTION 2 — ABOUT ME (Two-Column Editorial Layout)
+   ======================================================================== */
+.section-about {
+  background-color: var(--color-near-black);
+}
+
+.about-editorial {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) 1.18fr;
+  gap: clamp(2rem, 5vw, 4.75rem);
+  align-items: start;
+}
+
+.about-photo-frame {
+  margin: 0;
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+}
+
+.photo-placeholder-tall {
+  aspect-ratio: 4 / 5;
+  border-color: rgba(212, 172, 120, 0.28);
+  background: linear-gradient(
+    160deg,
+    rgba(86, 30, 50, 0.24) 0%,
+    rgba(16, 16, 20, 0.55) 52%,
+    rgba(16, 24, 39, 0.36) 100%
+  );
+}
+
+.about-lead {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2.05vw, 1.72rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-warm-ivory);
+}
+
+.about-body-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1.75rem;
+  margin-bottom: 1.65rem;
+}
+
+.about-body-columns p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--color-ivory-muted);
+}
+
+/* Highlighted pull-quote about creativity & technology */
+.about-pullquote {
+  margin: 0 0 1.85rem;
+  padding: 1rem 0 1rem 1.4rem;
+  border-left: 2px solid var(--color-champagne-gold);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.28rem, 2vw, 1.65rem);
+  line-height: 1.34;
+  color: var(--color-champagne-gold);
+}
+
+/* Compact 2-block Education grid */
+.education-block {
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(212, 172, 120, 0.16);
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.education-card {
+  padding: 1.3rem 1.4rem;
+  background-color: rgba(16, 24, 39, 0.45);
+  border: 1px solid rgba(65, 105, 161, 0.28);
+  transition: border-color var(--transition-quick);
+}
+
+.education-card-arts {
+  background-color: rgba(86, 30, 50, 0.28);
+  border-color: rgba(212, 172, 120, 0.28);
+}
+
+.education-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.education-card h4 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--color-warm-ivory);
+}
+
+.education-program {
+  margin: 0 0 0.2rem;
+  font-size: 0.88rem;
+  color: var(--color-warm-ivory);
+}
+
+.education-detail {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-ivory-muted);
+}
+
+
+/* ========================================================================
+   8. SECTION 3 — THE ENGINEER (2-Column Project Grid & Skill Tags)
+   Midnight Navy (#101827) & Engineering Blue (#4169A1)
+   ======================================================================== */
+.section-engineer {
+  background-color: var(--color-midnight-navy);
+  /* Subtle circuit-inspired dot grid + ambient engineering-blue glow */
+  background-image:
+    radial-gradient(
+      ellipse 70% 45% at 88% 12%,
+      rgba(65, 105, 161, 0.14) 0%,
+      transparent 70%
+    ),
+    radial-gradient(rgba(65, 105, 161, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(65, 105, 161, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(65, 105, 161, 0.04) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 120px 120px, 120px 120px;
+}
+
+.projects-wrapper {
+  margin-bottom: clamp(3.5rem, 7vw, 5rem);
+}
+
+/* Responsive 2-column project card grid with uniform heights */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.4rem, 2.8vw, 2.1rem);
+  align-items: stretch;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #131E31;
+  border: 1px solid rgba(65, 105, 161, 0.28);
+  transition: transform var(--transition-cinematic),
+              border-color var(--transition-cinematic),
+              box-shadow var(--transition-cinematic);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 172, 120, 0.48);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+}
+
+.project-media {
+  margin: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(65, 105, 161, 0.22);
+}
+
+.project-media .project-photo-img,
+.project-media .project-cover-img {
+  transition: transform var(--transition-cinematic);
+}
+
+.project-card:hover .project-photo-img,
+.project-card:hover .project-cover-img {
+  transform: scale(1.025);
+}
+
+/* Equal 4:3 cover-artwork containers blended into midnight navy (no dashed borders) */
+.project-media-cover {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid rgba(65, 105, 161, 0.2);
+}
+
+/* Subtle bottom vignette melts artwork cleanly into the navy card body */
+.project-media-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(19, 30, 49, 0.08) 0%,
+    transparent 20%,
+    transparent 82%,
+    rgba(19, 30, 49, 0.62) 100%
+  );
+}
+
+.project-media-mobility {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(65, 105, 161, 0.16) 0%, transparent 74%),
+    linear-gradient(180deg, #0B1422 0%, #101A2B 100%);
+  box-shadow: inset 0 0 36px rgba(8, 14, 24, 0.55);
+}
+
+.project-expand-trigger {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-expand-trigger:hover,
+.project-expand-trigger:focus-visible {
+  border: none;
+}
+
+.project-media-attrition {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(45, 92, 148, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #0C1829 0%, #101C30 100%);
+  box-shadow: inset 0 0 40px rgba(8, 16, 28, 0.55);
+}
+
+.project-media-thalassemia {
+  padding: 0.75rem;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 48%, #FFFFFF 0%, #EEF2F7 64%, #DCE4EE 100%);
+  box-shadow: inset 0 0 36px rgba(16, 24, 39, 0.22);
+}
+
+.project-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.project-cover-img-light {
+  filter: drop-shadow(0 10px 24px rgba(16, 24, 39, 0.14));
+}
+
+.photo-placeholder-project {
+  aspect-ratio: 4 / 3;
+  border: none;
+  background-color: #0E1624;
+  box-shadow: inset 0 0 60px rgba(65, 105, 161, 0.08);
+}
+
+.project-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+
+.project-status {
+  margin: 0 0 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.project-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--color-warm-ivory);
+}
+
+.project-description {
+  margin: 0 0 1.35rem;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--color-ivory-muted);
+}
+
+.project-body .tag-list {
+  margin-top: auto;
+}
+
+.project-links {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(65, 105, 161, 0.22);
+}
+
+.project-link {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+  border-bottom: 1px solid rgba(212, 172, 120, 0.42);
+  padding-bottom: 0.2rem;
+  transition: color var(--transition-quick), border-color var(--transition-quick);
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--color-warm-ivory);
+  border-color: var(--color-warm-ivory);
+}
+
+/* Technical Foundations — Compact Category Cards with Skill Tags */
+.skills-wrapper {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid rgba(65, 105, 161, 0.24);
+}
+
+.skills-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.skills-header .subsection-title {
+  margin: 0;
+}
+
+.skills-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--color-ivory-soft);
+  max-width: 30rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.skill-category {
+  padding: 1.35rem 1.25rem;
+  background-color: rgba(11, 17, 28, 0.52);
+  border: 1px solid rgba(65, 105, 161, 0.24);
+  transition: border-color var(--transition-quick);
+}
+
+.skill-category:hover {
+  border-color: rgba(65, 105, 161, 0.52);
+}
+
+.skill-category-title {
+  margin: 0 0 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.tag-list-skills li {
+  font-size: 0.72rem;
+  padding: 0.28rem 0.62rem;
+  background-color: rgba(65, 105, 161, 0.1);
+  border-color: rgba(245, 237, 224, 0.16);
+}
+
+
+/* ========================================================================
+   9. SECTION 4 — THE ARTIST (Cinematic Editorial Magazine)
+   Deep Burgundy (#561E32) & Champagne Gold (#D4AC78)
+   Includes subtle film grain, warm ambient lighting, blended feature photo,
+   and the ocean-inspired Featured Music Release: BARSE (2026).
+   ======================================================================== */
+.section-artist {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-burgundy);
+  background-image:
+    radial-gradient(
+      ellipse 68% 36% at 18% 8%,
+      rgba(212, 172, 120, 0.14) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 60% 34% at 86% 64%,
+      rgba(212, 172, 120, 0.09) 0%,
+      transparent 70%
+    );
+}
+
+/* Ultra-subtle 35mm cinematic film grain texture (never compromises readability) */
+.artist-film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.artist-container {
+  position: relative;
+  z-index: 1;
+}
+
+.artist-masthead {
+  text-align: center;
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(212, 172, 120, 0.28);
+}
+
+.artist-masthead .section-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 1. Main Cinematic Feature Photograph (Green T-shirt, Black Stage Curtains) */
+.artist-feature-spread {
+  margin: 0 0 clamp(3.5rem, 7vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.92fr) 1.08fr;
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem) 0;
+  border-bottom: 1px solid rgba(212, 172, 120, 0.2);
+}
+
+.artist-feature-media {
+  position: relative;
+  max-width: 28rem;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  /* Softly melts the black stage curtain edges into the burgundy surroundings */
+  background-color: #16090E;
+}
+
+.artist-feature-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.artist-feature-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(86, 30, 50, 0.55) 0%, transparent 18%, transparent 82%, rgba(86, 30, 50, 0.55) 100%),
+    linear-gradient(to bottom, rgba(86, 30, 50, 0.45) 0%, transparent 16%, transparent 78%, rgba(86, 30, 50, 0.72) 100%);
+}
+
+.artist-feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.feature-kicker {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.feature-headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+  line-height: 1.16;
+  color: var(--color-warm-ivory);
+}
+
+.feature-note {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--color-ivory-muted);
+  max-width: 34rem;
+}
+
+/* 2. Alternating Photo & Text Magazine Spreads */
+.artist-magazine-spreads {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.75rem);
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.editorial-spread {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.editorial-spread-media {
+  margin: 0;
+}
+
+/* Natural proportions preserved for denim photo (1024x976) & 24 FPS cert (1024x724) */
+.editorial-natural-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(212, 172, 120, 0.3);
+  box-shadow: 0 20px 44px rgba(16, 8, 12, 0.42);
+}
+
+/* Reverses order cleanly on desktop while keeping image-first on mobile */
+.editorial-spread-reverse {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.editorial-spread-reverse .editorial-spread-media {
+  order: 2;
+}
+
+.editorial-spread-reverse .editorial-spread-copy {
+  order: 1;
+  text-align: right;
+}
+
+.photo-placeholder-spread {
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(212, 172, 120, 0.3);
+  background-color: rgba(42, 14, 24, 0.55);
+}
+
+.spread-number {
+  margin: 0 0 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.spread-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--color-warm-ivory);
+}
+
+.editorial-spread-copy p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--color-ivory-muted);
+}
+
+/* 3. Featured Music Release — BARSE (2026) · Ocean-Inspired Premium Feature */
+.music-release-feature {
+  margin: 0 0 clamp(3.5rem, 7vw, 5.5rem);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  border: 1px solid rgba(212, 172, 120, 0.28);
+  background:
+    radial-gradient(ellipse 60% 70% at 18% 50%, rgba(28, 67, 84, 0.36) 0%, transparent 70%),
+    linear-gradient(135deg, #09131B 0%, #0D1E28 52%, #111824 100%);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+
+.music-release-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.music-release-cover {
+  margin: 0;
+  max-width: 24rem;
+  width: 100%;
+  justify-self: center;
+}
+
+.release-cover-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(212, 172, 120, 0.32);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.58);
+}
+
+.release-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.release-heading {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  color: rgba(245, 237, 224, 0.82);
+}
+
+.release-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.04;
+  color: var(--color-warm-ivory);
+}
+
+.release-credits {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: var(--color-champagne-gold);
+  line-height: 1.6;
+}
+
+.release-credits span {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 237, 224, 0.68);
+}
+
+.release-description {
+  margin: 0 0 1.6rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--color-ivory-muted);
+  max-width: 34rem;
+}
+
+/* Pure-CSS Decorative Sound Waves (no autoplay audio) */
+.sound-wave {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+}
+
+.sound-wave span {
+  display: block;
+  width: 2.5px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: rgba(212, 172, 120, 0.72);
+  animation: soundWavePulse 1.8s ease-in-out infinite;
+}
+
+.sound-wave span:nth-child(2n) { animation-delay: 0.2s; }
+.sound-wave span:nth-child(3n) { animation-delay: 0.4s; }
+.sound-wave span:nth-child(4n) { animation-delay: 0.6s; }
+.sound-wave span:nth-child(5n) { animation-delay: 0.8s; }
+
+@keyframes soundWavePulse {
+  0%, 100% {
+    height: 6px;
+    opacity: 0.42;
+  }
+  50% {
+    height: 26px;
+    opacity: 0.92;
+  }
+}
+
+/* Optional streaming links (hidden until URLs are supplied) */
+.release-links {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.release-links[hidden] {
+  display: none;
+}
+
+.release-link {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(212, 172, 120, 0.45);
+  color: var(--color-champagne-gold);
+  transition: background-color var(--transition-quick), color var(--transition-quick);
+}
+
+.release-link:hover,
+.release-link:focus-visible {
+  background-color: var(--color-champagne-gold);
+  color: var(--color-near-black);
+}
+
+/* 4. Live Performances — balanced editorial layout (Dance slot removed) */
+.artist-showcase {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid rgba(212, 172, 120, 0.24);
+  margin-bottom: clamp(3.5rem, 7vw, 5rem);
+}
+
+.artist-showcase-header {
+  margin-bottom: 1.75rem;
+}
+
+.live-performance-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) 1.15fr;
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.live-performance-media {
+  margin: 0;
+  max-width: 25rem;
+  width: 100%;
+  justify-self: center;
+}
+
+.live-performance-copy p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--color-ivory-muted);
+  max-width: 34rem;
+}
+
+.stage-portrait-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  box-shadow: 0 22px 48px rgba(12, 5, 10, 0.48);
+}
+
+/* 5. Selected Honours & Expandable Award/Certificate Frames */
+.artist-awards {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid rgba(212, 172, 120, 0.24);
+}
+
+.achievement-highlight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-highlight-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(212, 172, 120, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.highlight-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--color-warm-ivory);
+}
+
+.highlight-detail {
+  font-size: 0.86rem;
+  color: var(--color-ivory-muted);
+}
+
+.artist-awards-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.artist-award-frame {
+  margin: 0;
+}
+
+.certificate-trigger {
+  border-color: rgba(212, 172, 120, 0.34);
+}
+
+/* Soft shadows & subtle edge blending instead of harsh borders */
+.soft-media-trigger {
+  border: none;
+  background-color: rgba(24, 10, 16, 0.35);
+  box-shadow: 0 18px 42px rgba(10, 6, 10, 0.45);
+  transition: box-shadow var(--transition-cinematic), transform var(--transition-cinematic);
+}
+
+.soft-media-trigger:hover,
+.soft-media-trigger:focus-visible {
+  border: none;
+  box-shadow: 0 24px 52px rgba(10, 6, 10, 0.58),
+              0 0 0 1px rgba(212, 172, 120, 0.32);
+}
+
+/* Theatre & Acting vertical trophy (original 777x1024 proportion preserved) */
+.theatre-trophy-media {
+  max-width: 22rem;
+  width: 100%;
+  justify-self: center;
+}
+
+.trophy-trigger {
+  border: none;
+  background: transparent;
+  box-shadow: 0 24px 56px rgba(12, 5, 10, 0.52);
+}
+
+.trophy-trigger:hover,
+.trophy-trigger:focus-visible {
+  border: none;
+  box-shadow: 0 28px 64px rgba(12, 5, 10, 0.65),
+              0 0 0 1px rgba(212, 172, 120, 0.36);
+}
+
+.trophy-vertical-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.theatre-honour {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(212, 172, 120, 0.28);
+  display: inline-block;
+}
+
+.theatre-honour-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--color-champagne-gold);
+}
+
+.theatre-honour-detail {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-warm-ivory);
+}
+
+.certificate-trigger .editorial-natural-img,
+.certificate-trigger .award-photo-img,
+.certificate-trigger .timeline-thumb-img {
+  border: none;
+  box-shadow: none;
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Preserves the original 1:1 photo proportions with subtle editorial hairline */
+  border: 1px solid rgba(212, 172, 120, 0.28);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+}
+
+.project-photo-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.award-photo-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border: 1px solid rgba(212, 172, 120, 0.34);
+}
+
+.photo-placeholder-award {
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(212, 172, 120, 0.34);
+  background-color: rgba(42, 14, 24, 0.55);
+}
+
+
+/* ========================================================================
+   10. ACHIEVEMENT TIMELINE, PHOTO GALLERY, LIGHTBOX & CONTACT
+   ======================================================================== */
+.section-achievements {
+  background-color: var(--color-near-black);
+}
+
+/* Elegant vertical timeline with gold line */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  position: relative;
+  border-left: 1px solid rgba(212, 172, 120, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.5rem clamp(1.25rem, 2.5vw, 2rem);
+  background-color: rgba(16, 24, 39, 0.32);
+  border: 1px solid rgba(212, 172, 120, 0.16);
+}
+
+/* Gold milestone dot aligned cleanly along the timeline line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * clamp(1.5rem, 3vw, 2.5rem) - 5.5px);
+  top: 1.85rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-champagne-gold);
+  box-shadow: 0 0 0 4px var(--color-near-black);
+}
+
+.timeline-item[data-world="engineer"] {
+  background-color: rgba(16, 24, 39, 0.52);
+  border-color: rgba(65, 105, 161, 0.3);
+}
+
+.timeline-item[data-world="artist"] {
+  background-color: rgba(86, 30, 50, 0.3);
+  border-color: rgba(212, 172, 120, 0.28);
+}
+
+.timeline-item-has-photo {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.timeline-world {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+}
+
+.timeline-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-warm-ivory);
+}
+
+.timeline-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-ivory-muted);
+}
+
+.timeline-thumb {
+  margin: 0;
+}
+
+.timeline-thumb-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border: 1px solid rgba(212, 172, 120, 0.28);
+}
+
+.timeline-thumb-square {
+  aspect-ratio: 1 / 1;
+  object-position: center center;
+}
+
+.timeline-thumb-portrait {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background-color: rgba(22, 12, 18, 0.6);
+}
+
+/* ---------- Photo Gallery ---------- */
+.section-gallery {
+  background-color: #151419;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-btn {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.48rem 0.9rem;
+  color: var(--color-ivory-muted);
+  background-color: transparent;
+  border: 1px solid rgba(212, 172, 120, 0.24);
+  cursor: pointer;
+  transition: color var(--transition-quick),
+              border-color var(--transition-quick),
+              background-color var(--transition-quick);
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  color: var(--color-warm-ivory);
+  border-color: var(--color-champagne-gold);
+}
+
+.filter-btn.is-active {
+  color: var(--color-near-black);
+  background-color: var(--color-champagne-gold);
+  border-color: var(--color-champagne-gold);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.gallery-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gallery-item[hidden] {
+  display: none;
+}
+
+.gallery-item figcaption {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--color-ivory-muted);
+}
+
+.gallery-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(212, 172, 120, 0.26);
+  background-color: #0F0E12;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color var(--transition-quick);
+}
+
+.gallery-trigger:hover,
+.gallery-trigger:focus-visible {
+  border-color: var(--color-champagne-gold);
+}
+
+.gallery-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform var(--transition-cinematic);
+}
+
+.gallery-img-top {
+  object-position: center 18%;
+}
+
+.gallery-img-square {
+  object-fit: contain;
+  background-color: #081219;
+}
+
+.gallery-img-contain {
+  object-fit: contain;
+  background-color: #1A1016;
+}
+
+.gallery-trigger:hover .gallery-img {
+  transform: scale(1.03);
+}
+
+.gallery-expand-hint {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-warm-ivory);
+  background-color: rgba(16, 16, 20, 0.72);
+  border: 1px solid rgba(212, 172, 120, 0.4);
+  opacity: 0.85;
+  transition: opacity var(--transition-quick);
+}
+
+.gallery-trigger:hover .gallery-expand-hint {
+  opacity: 1;
+}
+
+.photo-placeholder-gallery {
+  aspect-ratio: 4 / 3;
+}
+
+/* Native HTML5 <dialog> Lightbox */
+.lightbox-dialog {
+  width: min(92vw, 960px);
+  max-height: 92vh;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border: 1px solid rgba(212, 172, 120, 0.4);
+  background-color: #101014;
+  color: var(--color-warm-ivory);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+}
+
+.lightbox-dialog::backdrop {
+  background-color: rgba(10, 10, 14, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox-dialog:not([open]) {
+  display: none;
+}
+
+.lightbox-close {
+  display: block;
+  margin-left: auto;
+  margin-bottom: 0.9rem;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+  background: transparent;
+  border: 1px solid rgba(212, 172, 120, 0.42);
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  color: var(--color-near-black);
+  background-color: var(--color-champagne-gold);
+}
+
+.lightbox-content img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.lightbox-caption {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-warm-ivory);
+}
+
+/* ---------- Minimal Contact Section (Social Icons Only) ---------- */
+.section-contact {
+  background-color: var(--color-near-black);
+  padding: clamp(3.5rem, 6vw, 4.75rem) 0;
+}
+
+.contact-minimal {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.contact-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-warm-ivory);
+}
+
+.social-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-champagne-gold);
+  transition: transform var(--transition-cinematic), color var(--transition-quick);
+}
+
+.social-icon {
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 172, 120, 0.34);
+  background-color: rgba(212, 172, 120, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-cinematic),
+              background-color var(--transition-cinematic),
+              box-shadow var(--transition-cinematic);
+}
+
+.social-name {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ivory-muted);
+  transition: color var(--transition-quick);
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translateY(-4px);
+  color: var(--color-warm-ivory);
+}
+
+.social-link:hover .social-icon,
+.social-link:focus-visible .social-icon {
+  border-color: var(--color-champagne-gold);
+  background-color: rgba(212, 172, 120, 0.14);
+  box-shadow: 0 10px 26px rgba(212, 172, 120, 0.16);
+}
+
+.social-link:hover .social-name,
+.social-link:focus-visible .social-name {
+  color: var(--color-champagne-gold);
+}
+
+.site-footer {
+  padding: 3rem 0;
+  text-align: center;
+  background-color: var(--color-navy-deep);
+  border-top: 1px solid rgba(212, 172, 120, 0.16);
+}
+
+.footer-brand {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.22em;
+  color: var(--color-champagne-gold);
+  padding-left: 0.22em;
+}
+
+.footer-tagline {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-warm-ivory);
+}
+
+.footer-meta {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ivory-soft);
+}
+
+
+/* ========================================================================
+   11. RESPONSIVE LAYOUT (TABLET & MOBILE)
+   Adapts navigation, hero, About, Engineer & Artist gracefully.
+   ======================================================================== */
+
+/* Medium / Tablet screens */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 0.9rem;
+  }
+
+  .nav-links a {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-resume-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.64rem;
+  }
+
+  .hero-stage {
+    gap: 1.25rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .artist-awards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile & Small Tablet screens */
+@media (max-width: 820px) {
+  /* Allow nav to wrap smoothly onto a neat scrollable row until Phase 5 JS toggle */
+  .site-header {
+    height: auto;
+    min-height: var(--nav-height);
+  }
+
+  .site-nav {
+    flex-wrap: wrap;
+    padding: 0.75rem 1.1rem;
+    gap: 0.55rem 1rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    gap: 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding: 7.25rem 1rem 2.25rem;
+    align-content: center;
+    gap: 1.25rem;
+  }
+
+  .hero-center-blend {
+    width: 140px;
+  }
+
+  /* Central VD monogram centered on top; Artist & Engineer balanced side-by-side below */
+  .hero-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "monogram monogram"
+      "artist   engineer";
+    gap: 1.4rem 0.75rem;
+  }
+
+  .hero-monogram-center {
+    grid-area: monogram;
+    justify-self: center;
+    width: min(210px, 56vw);
+  }
+
+  .hero-monogram-mark {
+    font-size: clamp(4.8rem, 22vw, 7.2rem);
+  }
+
+  .hero-footer {
+    margin-top: 0.75rem;
+  }
+
+  .hero-side {
+    padding: 0.4rem 0.35rem;
+  }
+
+  .hero-side-artist {
+    grid-area: artist;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .hero-side-engineer {
+    grid-area: engineer;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-side-label {
+    font-size: clamp(1.45rem, 6.2vw, 2.25rem);
+  }
+
+  .hero-side-rule {
+    width: 2rem;
+    margin: 0.45rem 0;
+  }
+
+  .hero-side-hint {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+
+  .hero-side-cta {
+    margin-top: 0.55rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* About Me collapses to 1 column */
+  .about-editorial {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo-frame {
+    position: static;
+    max-width: 22rem;
+  }
+
+  .about-body-columns,
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Engineer collapses to 1 column */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Artist spreads collapse cleanly with photo always on top */
+  .editorial-spread,
+  .editorial-spread-reverse {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .editorial-spread-reverse .editorial-spread-media {
+    order: 1;
+  }
+
+  .editorial-spread-reverse .editorial-spread-copy {
+    order: 2;
+    text-align: left;
+  }
+
+  .artist-feature-spread,
+  .music-release-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .artist-feature-media {
+    max-width: 24rem;
+  }
+
+  .music-release-cover {
+    max-width: 19rem;
+  }
+
+  .live-performance-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .live-performance-media {
+    max-width: 22rem;
+  }
+
+  /* Timeline & Gallery adapt gracefully on tablets and phones */
+  .timeline-item-has-photo {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .skills-grid,
+  .artist-awards-photos,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
